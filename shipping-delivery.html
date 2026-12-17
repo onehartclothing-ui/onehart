@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" type="image/png" href="./brand/wordmark-v3.png">
-<link rel="apple-touch-icon" href="./brand/wordmark-v3.png">
+<title>OneHart — Version 2.0 Coming Soon</title>
+<link rel="icon" type="image/png" href="/brand/wordmark-v3.png">
+<link rel="apple-touch-icon" href="/brand/wordmark-v3.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <meta name="ext-resource-dependency" content="./tees/tee-1-front.png" data-resource-id="tee1" />
 <meta name="ext-resource-dependency" content="./tees/tee-1-back.png" data-resource-id="tee1_b" />
 <meta name="ext-resource-dependency" content="./tees/tee-2-front.png" data-resource-id="tee2" />
@@ -30,10 +34,160 @@
 <meta name="ext-resource-dependency" content="./uploads/cosmos_1116054149-2fe8251f.mp4" data-resource-id="herovideo" />
 <meta name="ext-resource-dependency" content="./brand/tile-bg.jpg" data-resource-id="tilebg" />
 <meta name="ext-resource-dependency" content="./brand/wordmark-v3.png" data-resource-id="wordmark" />
-<script src="./reviews-data.js"></script>
-<script src="./support.js"></script>
+<script src="/maintenance.config.js"></script>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #0A0A0A;
+    color: #F5F5F0;
+    font-family: Archivo, "Helvetica Neue", Helvetica, sans-serif;
+  }
+  x-dc { display: none !important; }
+  html:not(.oh-storefront-live),
+  html:not(.oh-storefront-live) body {
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    max-height: 100dvh;
+    overflow: hidden !important;
+    overscroll-behavior: none;
+  }
+  html.oh-storefront-live #oh-coming-soon {
+    display: none !important;
+  }
+  .oh-cs-shell {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: max(24px, env(safe-area-inset-top)) max(24px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(24px, env(safe-area-inset-left));
+    box-sizing: border-box;
+    background: #0A0A0A;
+    color: #F5F5F0;
+    text-align: center;
+    z-index: 2147483647;
+  }
+  .oh-cs-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    max-width: 560px;
+    width: 100%;
+  }
+  .oh-cs-logo {
+    display: block;
+    width: clamp(188px, 40vw, 310px);
+    max-height: 22dvh;
+    height: auto;
+    object-fit: contain;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  .oh-cs-version {
+    margin: clamp(28px, 4.5vh, 42px) 0 0;
+    font-family: Archivo, "Helvetica Neue", Helvetica, sans-serif;
+    font-size: clamp(11px, 1.3vw, 13px);
+    font-weight: 600;
+    letter-spacing: 0.36em;
+    text-indent: 0.36em;
+    text-transform: uppercase;
+    color: rgba(245, 245, 240, 0.62);
+    line-height: 1.4;
+  }
+  .oh-cs-status {
+    margin: clamp(10px, 1.8vh, 14px) 0 0;
+    font-family: 'Bodoni Moda', Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(24px, 3.6vw, 40px);
+    letter-spacing: 0.14em;
+    text-indent: 0.14em;
+    text-transform: uppercase;
+    color: #F5F5F0;
+    line-height: 1.15;
+  }
+</style>
+<script>
+  (function () {
+    var m = window.ONEHART_MAINTENANCE;
+    var active = !m || m.enabled !== false;
+    window.__OH_MAINTENANCE_ACTIVE = active;
+    if (active) {
+      document.documentElement.classList.add('oh-maintenance');
+      if (m && m.pageTitle) document.title = m.pageTitle;
+    } else {
+      document.documentElement.classList.add('oh-storefront-live');
+      document.title = 'OneHart';
+      var base = location.protocol === 'file:' ? './' : '/';
+      var s1 = document.createElement('script');
+      s1.src = base + 'reviews-data.js';
+      s1.async = false;
+      var loadSupport = function () {
+        if (document.getElementById('oh-support-script')) return;
+        var s2 = document.createElement('script');
+        s2.id = 'oh-support-script';
+        s2.src = base + 'support.js';
+        s2.async = false;
+        document.head.appendChild(s2);
+      };
+      var loadImageSlot = function () {
+        if (document.getElementById('oh-imageslot-script')) return;
+        var sImg = document.createElement('script');
+        sImg.id = 'oh-imageslot-script';
+        sImg.src = base + 'image-slot.js';
+        sImg.async = false;
+        sImg.onload = loadSupport;
+        sImg.onerror = loadSupport;
+        document.head.appendChild(sImg);
+      };
+      s1.onload = loadImageSlot;
+      s1.onerror = loadImageSlot;
+      document.head.appendChild(s1);
+    }
+  })();
+</script>
 </head>
 <body>
+<main id="oh-coming-soon" class="oh-cs-shell" role="main" aria-label="OneHart Version 2.0 Coming Soon">
+  <div class="oh-cs-inner">
+    <img id="oh-cs-logo" class="oh-cs-logo" src="/brand/wordmark-v3.png" alt="Onehart" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./brand/wordmark-v3.png';}">
+    <p id="oh-cs-version" class="oh-cs-version">VERSION 2.0</p>
+    <h1 id="oh-cs-status" class="oh-cs-status">COMING SOON.</h1>
+  </div>
+</main>
+<script>
+  (function () {
+    var shell = document.getElementById('oh-coming-soon');
+    var m = window.ONEHART_MAINTENANCE;
+    if (window.__OH_MAINTENANCE_ACTIVE) {
+      if (m) {
+        var img = document.getElementById('oh-cs-logo');
+        var ver = document.getElementById('oh-cs-version');
+        var st = document.getElementById('oh-cs-status');
+        if (img && m.logoPath) img.src = m.logoPath;
+        if (img && m.logoAlt) img.alt = m.logoAlt;
+        if (ver && m.versionLabel) ver.textContent = m.versionLabel;
+        if (st && m.headline) st.textContent = m.headline;
+      }
+      document.addEventListener('DOMContentLoaded', function () {
+        var dc = document.querySelector('x-dc');
+        if (dc && dc.parentNode) dc.parentNode.removeChild(dc);
+        var sc = document.querySelector('script[data-dc-script]');
+        if (sc && sc.parentNode) sc.parentNode.removeChild(sc);
+        var thumb = document.getElementById('__bundler_thumbnail');
+        if (thumb && thumb.parentNode) thumb.parentNode.removeChild(thumb);
+      });
+    } else if (shell && shell.parentNode) {
+      shell.parentNode.removeChild(shell);
+    }
+  })();
+</script>
 <template id="__bundler_thumbnail" data-bg-color="#0A0A0A">
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">
     <rect width="200" height="200" fill="#0A0A0A"/>
@@ -45,7 +199,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="./image-slot.js"></script>
 <style>
   html, body { margin:0; padding:0; background:#0A0A0A; }
   body { font-family: Archivo, "Helvetica Neue", Helvetica, sans-serif; color:#F5F5F0; }
@@ -232,7 +385,7 @@
       </button>
       <a href="#" onClick="{{ openBag }}" style="display:none;align-items:center;font-size:11px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#F5F5F0;order:9" data-mob-only="">Bag / {{ cartCount }}</a>
       <a href="#" onClick="{{ goHome }}" style="display:flex;align-items:center;cursor:pointer">
-        <img src="brand/wordmark-v3.png" alt="Onehart" style="height:44px;width:auto;display:block">
+        <img src="/brand/wordmark-v3.png" alt="Onehart" style="height:44px;width:auto;display:block">
       </a>
       <div style="flex:1"></div>
       <div style="display:flex;align-items:center;gap:10px;border-bottom:1px solid rgba(202,167,167,0.45);padding-bottom:4px">
@@ -259,7 +412,7 @@
 
         <div data-parallax="0.18" style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:132px 24px 90px">
           <h1 style="margin:0;display:flex;flex-direction:column;align-items:center;gap:26px">
-            <img src="brand/wordmark-v3.png" alt="One Hart" style="width:min(62vw,720px);height:auto;display:block;background:none;border:0;animation:nk-mark 1500ms cubic-bezier(.16,.84,.24,1) 900ms both">
+            <img src="/brand/wordmark-v3.png" alt="One Hart" style="width:min(62vw,720px);height:auto;display:block;background:none;border:0;animation:nk-mark 1500ms cubic-bezier(.16,.84,.24,1) 900ms both">
             <span style="font-size:12px;font-weight:500;letter-spacing:0.34em;text-transform:uppercase;color:rgba(245,245,240,0.62);animation:nk-fade 1000ms ease-out 2.3s both">After dark · Drop 001</span>
           </h1>
           <button onClick="{{ enterNight }}" style="display:none;margin-top:30px;padding:18px 40px;border-radius:999px;border:1px solid rgba(233,221,197,0.55);background:rgba(10,10,10,0.35);backdrop-filter:blur(6px);color:#F5F5F0;font-family:inherit;font-size:12px;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;cursor:pointer;animation:nk-fade 900ms ease-out 2.7s both;transition:box-shadow 260ms ease,transform 260ms cubic-bezier(.22,.7,.2,1),letter-spacing 260ms ease" style-hover="box-shadow:0 0 44px rgba(255,180,110,0.45), inset 0 0 22px rgba(255,180,110,0.18);transform:translateY(-2px) scale(1.03);letter-spacing:0.3em">Enter the night</button>
@@ -500,7 +653,7 @@
       <footer style="position:relative;background:#08080A;border-top:1px solid rgba(202,167,167,0.28)">
         <div style="max-width:1500px;margin:0 auto;padding:clamp(56px,7vw,96px) clamp(24px,4vw,48px) 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:clamp(36px,5vw,72px)">
           <div style="display:flex;flex-direction:column;gap:20px">
-            <img src="brand/wordmark-v3.png" alt="One Hart" style="width:min(210px,60%);height:auto;display:block;opacity:0.9">
+            <img src="/brand/wordmark-v3.png" alt="One Hart" style="width:min(210px,60%);height:auto;display:block;opacity:0.9">
             <p style="margin:0;max-width:280px;font-family:'Bodoni Moda',Georgia,serif;font-size:17px;line-height:1.55;color:rgba(245,245,240,0.7);text-wrap:pretty">Elevated streetwear with distinctive graphics, made for the night.</p>
             <span style="font-size:10px;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;color:rgba(245,245,240,0.4)">Est. 2026 · Made in India</span>
           </div>
@@ -671,7 +824,7 @@
 
       <div style="max-width:1600px;margin:0 auto;padding:32px;display:flex;align-items:center;justify-content:space-between;gap:24px;border-top:1px solid rgba(202,167,167,0.28)">
         <span style="font-size:13px;color:rgba(245,245,240,0.65)">© 2026 Onehart. All rights reserved.</span>
-        <img src="brand/wordmark-v3.png" alt="Onehart" style="height:20px;width:auto;opacity:0.7">
+        <img src="/brand/wordmark-v3.png" alt="Onehart" style="height:20px;width:auto;opacity:0.7">
       </div>
     </div>
   </sc-if>
@@ -1585,6 +1738,7 @@ class Component extends DCLogic {
   }
 
   openProduct(collection, index, colorIndex = 0, e) {
+    if (typeof window !== 'undefined' && window.__OH_MAINTENANCE_ACTIVE !== false) return;
     if (typeof colorIndex === 'object' && colorIndex !== null && !e) {
       e = colorIndex;
       colorIndex = 0;
@@ -1646,6 +1800,7 @@ class Component extends DCLogic {
 
   // Lookup Shopify variant GID or numeric ID for a product + color + size.
   lookupVariant(productName, colorName, size, asGid = false) {
+    if (typeof window !== 'undefined' && window.__OH_MAINTENANCE_ACTIVE !== false) return null;
     if (!SHOPIFY_VARIANTS || !productName || !size) return null;
     if (this.isArchivedProductQuery(productName)) return null;
     const pMap = SHOPIFY_VARIANTS[productName];
@@ -1684,6 +1839,7 @@ class Component extends DCLogic {
 
   // Redirects to Shopify's hosted checkout via a cart permalink.
   checkout() {
+    if (typeof window !== 'undefined' && window.__OH_MAINTENANCE_ACTIVE !== false) return;
     if (this.state.checkingOut) return;
     const dropCat = this.catalog();
     const qty = {};
@@ -1892,6 +2048,7 @@ class Component extends DCLogic {
   }
 
   componentDidMount() {
+    if (typeof window !== 'undefined' && window.__OH_MAINTENANCE_ACTIVE !== false) return;
     this.onScroll = () => {
       const s = window.scrollY > 40;
       if (s !== this.state.scrolled) this.setState({ scrolled: s });
@@ -2144,6 +2301,21 @@ class Component extends DCLogic {
   }
 
   renderVals() {
+    if (typeof window !== 'undefined' && window.__OH_MAINTENANCE_ACTIVE !== false) {
+      return {
+        isHome: false,
+        isPdp: false,
+        isUnavailable: false,
+        isShipping: false,
+        isPrivacy: false,
+        isTerms: false,
+        menuOpen: false,
+        bagOpen: false,
+        aboutOpen: false,
+        zoomOpen: false,
+        chartOpen: false
+      };
+    }
     const set = (k, v) => () => this.setState({ [k]: v });
     const sizes = ['XS', 'S', 'M', 'L', 'XL'].map((label) => {
       const active = this.state.size === label;

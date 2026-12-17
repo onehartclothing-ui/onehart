@@ -1,6 +1,8 @@
 // Vercel serverless function: turns the bag into a Shopify cart and returns its checkout URL.
 // Credentials are read from environment variables and never reach the browser.
 
+import { guardMaintenance } from './_maintenance.js';
+
 const API_VERSION = '2026-07';
 const SIZES = ['XS', 'S', 'M', 'L', 'XL'];
 const HANDLE_RE = /^[a-z0-9][a-z0-9-]{0,99}$/;
@@ -84,6 +86,8 @@ async function logSession(cart, lines, userAgent) {
 }
 
 export default async function handler(req, res) {
+  if (guardMaintenance(req, res)) return;
+
   if (req.method !== 'POST') {
     res.setHeader('Allow', 'POST');
     return res.status(405).json({ error: 'Method not allowed.' });
